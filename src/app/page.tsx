@@ -1,66 +1,32 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+/**
+ * Photo Gallery - Home Page
+ *
+ * Main page that displays the photo gallery with filtering capabilities.
+ * Photos are fetched from Cloudinary and displayed in a masonry grid layout.
+ */
 
-export default function Home() {
+import { getGalleryData } from './actions';
+import { Gallery, Title } from '@/components';
+import styles from '@/styles/css/pages/homepage.module.css';
+
+export const dynamic = 'force-dynamic';
+
+export default async function Home() {
+  // Fetch gallery data from Cloudinary
+  const { photos, years } = await getGalleryData();
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className={styles.main} id="main-content">
+      <a href="#gallery-content" className="sr-only">
+        Skip to gallery content
+      </a>
+      <Title />
+      <div id="gallery-content" style={{width: '100%'}}>
+        <Gallery
+          photos={photos}
+          years={years}
         />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }

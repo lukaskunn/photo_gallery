@@ -1,0 +1,209 @@
+@use "../_references" as *;
+
+/**
+ * Photo Modal Component Styles
+ */
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-index-modal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-10;
+  background-color: rgba(0, 0, 0, 0.9);
+  animation: fadeIn 0.2s ease-out;
+
+  @include respond-to(mobile-768) {
+    padding: $spacing-4;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.modalContent {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: 90vw;
+  max-height: 90vh;
+  background-color: $background-color-main;
+  border-radius: $border-radius-sm;
+  animation: slideUp 0.3s ease-out;
+
+  @include respond-to(mobile-768) {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 0;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Close Button
+.closeButton {
+  position: absolute;
+  top: $spacing-6;
+  right: $spacing-6;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: $border-radius-full;
+  color: $primary-color;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: #fff;
+    transform: scale(1.1);
+  }
+
+  &:focus-visible {
+    @include interactive-focus;
+    outline-color: #fff;
+  }
+
+  @include respond-to(mobile-768) {
+    top: $spacing-4;
+    right: $spacing-4;
+  }
+}
+
+// Navigation Buttons
+.navButton {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: $border-radius-full;
+  color: $primary-color;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: #fff;
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  &:focus-visible {
+    @include interactive-focus;
+    outline-color: #fff;
+  }
+
+  @include respond-to(mobile-768) {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.prevButton {
+  left: -70px;
+
+  @include respond-to(mobile-768) {
+    left: $spacing-4;
+  }
+}
+
+.nextButton {
+  right: -70px;
+
+  @include respond-to(mobile-768) {
+    right: $spacing-4;
+  }
+}
+
+// Image Container
+.imageContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background-color: $background-color-dark;
+}
+
+.image {
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+
+  @include respond-to(mobile-768) {
+    max-height: 60vh;
+  }
+}
+
+// Photo Details
+.details {
+  padding: $spacing-12 $spacing-16;
+  background-color: $background-color-main;
+  border-top: $border-width-thin solid $alpha-10;
+
+  @include respond-to(mobile-768) {
+    padding: $spacing-8 $spacing-10;
+  }
+}
+
+.title {
+  font-family: $title-font;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-medium;
+  color: $primary-color;
+  margin-bottom: $spacing-8;
+  line-height: $line-height-snug;
+
+  @include respond-to(mobile-768) {
+    font-size: $font-size-lg;
+  }
+}
+
+// Keyboard Navigation Hint
+.keyboardHint {
+  padding: $spacing-4 $spacing-16;
+  background-color: $alpha-10;
+  text-align: center;
+
+  span {
+    font-family: $primary-text-font;
+    font-size: $font-size-xs;
+    color: $alpha-30;
+  }
+
+  @include respond-to(mobile-768) {
+    display: none;
+  }
+}

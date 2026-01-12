@@ -1,0 +1,171 @@
+@use "../_references" as *;
+
+/**
+ * Gallery Component Styles
+ *
+ * Implements masonry grid layout for the photo gallery
+ */
+
+.gallerySection {
+  width: 100%;
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: 0 0 $spacing-20 0;
+}
+
+// Masonry Grid Layout
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  column-gap: $spacing-8;
+  width: 100%;
+
+  @include respond-to(tablet-1024) {
+    columns: 3 280px;
+  }
+
+  @include respond-to(mobile-768) {
+    columns: 2 200px;
+    column-gap: $spacing-4;
+  }
+
+  @include respond-to(mobile-480) {
+    columns: 1;
+  }
+}
+
+.gridItem {
+  break-inside: avoid;
+  margin-bottom: $spacing-8;
+
+  @include respond-to(mobile-768) {
+    margin-bottom: $spacing-4;
+  }
+}
+
+// Empty State
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: $spacing-40;
+  text-align: center;
+}
+
+.emptyIcon {
+  color: $alpha-30;
+  margin-bottom: $spacing-12;
+
+  svg {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+.emptyTitle {
+  font-family: $title-font;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-medium;
+  color: $primary-color;
+  margin-bottom: $spacing-4;
+}
+
+.emptyText {
+  font-family: $primary-text-font;
+  font-size: $font-size-base;
+  color: $alpha-40;
+}
+
+// Loading State
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: $spacing-40;
+  text-align: center;
+
+  p {
+    font-family: $primary-text-font;
+    font-size: $font-size-base;
+    color: $alpha-40;
+    margin-top: $spacing-8;
+  }
+}
+
+.loadingSpinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid $alpha-10;
+  border-top-color: $primary-color;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Results Count
+.resultsCount {
+  display: flex;
+  justify-content: center;
+  padding: $spacing-20 0;
+  margin-top: $spacing-12;
+  border-top: $border-width-thin solid $alpha-10;
+
+  span {
+    font-family: $primary-text-font;
+    font-size: $font-size-sm;
+    color: $alpha-40;
+    letter-spacing: $letter-spacing-normal;
+  }
+}
+
+// Load More Button
+.loadMoreContainer {
+  display: flex;
+  justify-content: center;
+  padding: $spacing-20 0 $spacing-40 0;
+}
+
+.loadMoreButton {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  padding: $spacing-8 $spacing-20;
+  color: $primary-color;
+  background-color: transparent;
+  border: 2px solid $primary-color;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover:not(:disabled) {
+    background-color: $primary-color;
+    color: $background-color-main;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $secondary-color;
+    outline-offset: 4px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @include respond-to(mobile-768) {
+    width: 100%;
+    max-width: 300px;
+  }
+}
