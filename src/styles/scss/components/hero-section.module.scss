@@ -1,0 +1,87 @@
+@use "../_references" as *;
+
+/**
+ * Header Component Styles
+ */
+
+.header {
+  width: 100%;
+  max-width: $container-max-width;
+  padding: $spacing-30 0 $spacing-24;
+  text-align: left;
+  border-bottom: 1px solid #11111121;
+
+  @include respond-to(mobile-768) {
+    padding: $spacing-24 0 $spacing-16;
+  }
+}
+
+.headerContent {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-12;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.9;
+  margin: 0;
+  padding: 0 0 24px;
+  border-bottom: 1px solid #11111121;
+
+  p {
+    font-family: $gloock-font;
+    font-size: 140px;
+    font-weight: 500;
+    color: $primary-color;
+    letter-spacing: -8.52px;
+    line-height: 0.8;
+    display: block;
+    margin: 0;
+    padding: 0;
+
+    @include respond-to(desktop-1366) {
+      font-size: 180px;
+      letter-spacing: -9px;
+      line-height: 153px;
+    }
+
+    @include respond-to(tablet-1024) {
+      font-size: 140px;
+      letter-spacing: -7px;
+      line-height: 120px;
+    }
+
+    @include respond-to(mobile-768) {
+      font-size: 80px;
+      letter-spacing: -4px;
+      line-height: 68px;
+    }
+
+    @include respond-to(mobile-480) {
+      font-size: 60px;
+      letter-spacing: -3px;
+      line-height: 51px;
+    }
+
+    em {
+      font-style: italic;
+    }
+  }
+}
+
+.description {
+  font-family: $primary-text-font;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-regular;
+  color: $alpha-40;
+  letter-spacing: $letter-spacing-normal;
+  line-height: $line-height-relaxed;
+  max-width: 500px;
+
+  @include respond-to(mobile-768) {
+    font-size: $font-size-xs;
+    max-width: 280px;
+  }
+}

@@ -1,0 +1,110 @@
+@use "../_references" as *;
+
+/**
+ * Gallery Filters Component Styles
+ * Horizontal sticky bar with link-based navigation
+ */
+
+.filtersContainer {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  width: 100%;
+  background-color: #e5e5dd;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding: $spacing-12 0;
+  margin-bottom: $spacing-20;
+
+  @include respond-to(mobile-768) {
+    padding: $spacing-8 0;
+  }
+}
+
+.filtersWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $spacing-16;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @include respond-to(mobile-768) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-8;
+  }
+}
+
+.filterSection {
+  display: flex;
+  align-items: center;
+  gap: $spacing-8;
+  flex-wrap: wrap;
+}
+
+.filterLabel {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  color: $primary-color;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.filterLinks {
+  display: flex;
+  align-items: center;
+  gap: $spacing-8;
+  flex-wrap: wrap;
+}
+
+.filterLink {
+  all: unset;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  color: #555;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all $transition-fast;
+  position: relative;
+  white-space: nowrap;
+
+  &:hover {
+    color: $primary-color;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $secondary-color;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  &.active {
+    font-weight: 700;
+    color: $primary-color;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+// Responsive behavior
+@include respond-to(mobile-768) {
+  .filterSection:first-child {
+    width: 100%;
+  }
+
+  .filterSection:last-child {
+    width: 100%;
+
+    .filterLabel {
+      min-width: 40px;
+    }
+  }
+}
